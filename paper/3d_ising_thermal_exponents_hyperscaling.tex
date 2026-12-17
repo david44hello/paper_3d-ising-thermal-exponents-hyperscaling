@@ -31,9 +31,8 @@
 \providecommand{\R}{\mathbb R}
 \providecommand{\dist}{\operatorname{dist}}
 
-\title[Thermal Critical Exponents for 3D Ising Magnets]{Thermal Critical Exponents and Hyperscaling Proved for 3D Ising Magnets\texorpdfstring{\textsuperscript{*}}{}}
+\title[Thermal Critical Exponents for 3D Ising Magnets]{Thermal Critical Exponents and Hyperscaling Proved for 3D Ising Magnets}
 \author{Dave Goel}
-\thanks{\textsuperscript{*}The author plans to make substantial improvements to the presentation and readability of this manuscript in a future revision.}
 \subjclass[2020]{Primary 82B20; Secondary 82B27, 60K35, 81T08}
 \keywords{three-dimensional Ising model, thermal critical exponents, hyperscaling, random currents, correlation length, susceptibility, energy correlation}
 
@@ -62,8 +61,9 @@ and positive magnetic field from the disordered side. Starting from the
 zero-field critical scaling limit, the proof derives the temperature
 dependence directly from lattice correlations, without assuming a unique
 relevant even scalar, numerical conformal bootstrap data, or a near-critical
-scaling ansatz.
+scaling ansatz. Elementary steps of the proofs are verified in Lean.\footnotemark
 \end{abstract}
+\footnotetext{The finite-graph calculations and the deductions from the model estimates are verified in Lean 4; the infinite-volume estimates and the critical bond exponent remain outside the formalization. We checked the proofs with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. The formalization covers the exponent identities in Theorem~1.1 and the finite Lee--Yang, pressure, and even-order Taylor formulas in Section~10.2. The thermal, response, and field-path laws use explicit hypotheses on the correlations, pressure derivatives, and magnetic response. Lean source: \url{https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/v2/lean}}
 \setcounter{tocdepth}{1}
 \tableofcontents
 \section{Results and proof strategy}\label{sec:results}
@@ -2826,7 +2826,7 @@ and completing Theorem~\ref{thm:thermal}.
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \begin{thebibliography}{9}
 \bibitem{ADS} M. Aizenman, H. Duminil-Copin and V. Sidoravicius,

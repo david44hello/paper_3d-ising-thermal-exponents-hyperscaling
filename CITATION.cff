@@ -1,13 +1,24 @@
 cff-version: 1.2.0
-message: "If you cite this manuscript, please use the metadata below."
-title: "Thermal Critical Exponents and Hyperscaling Proved for 3D Ising Magnets"
-type: article
+message: "If you use the Lean 4 companion in this repository, please cite the accompanying manuscript below."
+title: "Thermal Critical Exponents and Hyperscaling Proved for 3D Ising Magnets (Lean 4 Companion)"
+type: software
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "101"
+version: "2"
 date-released: "2026-12-17"
 repository-code: "https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling"
 doi: "10.5281/zenodo.25316854"
 url: "https://doi.org/10.5281/zenodo.25316854"
+license: "Apache-2.0"
+preferred-citation:
+  type: article
+  title: "Thermal Critical Exponents and Hyperscaling Proved for 3D Ising Magnets"
+  authors:
+    - family-names: "Goel"
+      given-names: "Dave"
+      orcid: "https://orcid.org/0009-0008-7568-1943"
+  doi: "10.5281/zenodo.25316854"
+  url: "https://hexagonmath.org/2612.03280"
+  year: 2026

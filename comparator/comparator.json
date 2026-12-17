@@ -1,0 +1,43 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "IsingThermal",
+  "definition_names": [],
+  "theorem_names": [
+    "IsingThermal.thm_1_1_gamma_gt_one",
+    "IsingThermal.thm_1_1_hyperscaling_identity",
+    "IsingThermal.thm_1_1_crossover",
+    "IsingThermal.sec1_2_sqrt_k_triangle",
+    "IsingThermal.cor_7_5_common_index",
+    "IsingThermal.lemma_7_9_total_variation",
+    "IsingThermal.sec9_a0_lt_half",
+    "IsingThermal.sec9_ode_integration",
+    "IsingThermal.sec9_coarse_bound",
+    "IsingThermal.eq_9_3_full_response",
+    "IsingThermal.sec9_2_scale_exponent",
+    "IsingThermal.sec9_2_contradiction",
+    "IsingThermal.thm_1_1_thermal_laws",
+    "IsingThermal.thm_1_1_second_moment_length",
+    "IsingThermal.sec10_2_edge_factor",
+    "IsingThermal.sec10_2_asano_contraction",
+    "IsingThermal.sec10_2_finite_lee_yang",
+    "IsingThermal.sec10_2_moments_logconvex",
+    "IsingThermal.sec10_2_logconvex_limit",
+    "IsingThermal.sec10_2_logconvex_lower",
+    "IsingThermal.sec10_2_taylor_low",
+    "IsingThermal.sec10_2_taylor_coefficients",
+    "IsingThermal.sec10_2_pressure_roots",
+    "IsingThermal.sec10_2_triangular",
+    "IsingThermal.thm_1_1_responses",
+    "IsingThermal.thm_1_1_responses_from_pressure",
+    "IsingThermal.sec10_3_path_exponent",
+    "IsingThermal.sec10_3_pressure_increment",
+    "IsingThermal.thm_1_1_magnetization_path",
+    "IsingThermal.thm_1_1_pressure_path"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
