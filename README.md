@@ -2,7 +2,8 @@
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
 **Release:** `v101` (December 17, 2026)  
-**Zenodo Concept DOI:** [10.5281/zenodo.25316854](https://doi.org/10.5281/zenodo.25316854)
+**Zenodo Concept DOI:** [10.5281/zenodo.25316854](https://doi.org/10.5281/zenodo.25316854)  
+**Hexagon:** [hexagon:2612.03280](https://hexagonmath.org/2612.03280)
 
 This repository contains the frozen manuscript (`v101`) and public LaTeX source for *Thermal Critical Exponents and Hyperscaling Proved for 3D Ising Magnets*.
 
