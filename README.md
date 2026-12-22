@@ -1,11 +1,11 @@
 # Thermal Critical Exponents and Hyperscaling Proved for 3D Ising Magnets
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-**Version:** `v3` (December 22, 2026, 10:10 UTC). The theorems and their numbers are unchanged since v1, and the Lean 4 files are unchanged from v2. Exposition, figures, tables and discussion added, long proofs moved to appendices. First version December 17, 2026, 06:06 UTC.
-**Preprint:** [Zenodo (`v3`)](https://doi.org/10.5281/zenodo.25520662) · [latest version (Zenodo)](https://doi.org/10.5281/zenodo.25316854) · [Hexagon 2612.03280](https://hexagonmath.org/2612.03280) · [MathPreprints XKKUA.DRHMO](https://mathpreprints.org/XKKUA.DRHMO)
-**GitHub release tag:** [`v3`](https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/v3) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/main/timestamps)
+**Version:** `v4` (2026-12-22, 22:55 UTC). First version December 17, 2026, 06:06 UTC.
+**Preprint:** [Zenodo (`v4`)](https://doi.org/10.5281/zenodo.25546162) · [latest version (Zenodo)](https://doi.org/10.5281/zenodo.25316854) · [Hexagon 2612.03280](https://hexagonmath.org/2612.03280) · [MathPreprints XKKUA.DRHMO](https://mathpreprints.org/XKKUA.DRHMO)
+**GitHub release tag:** [`v4`](https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/v4) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/main/timestamps)
 
-[Read the `v3` paper](paper/3d_ising_thermal_exponents_hyperscaling_v3.pdf) · [`v3` LaTeX source](paper/3d_ising_thermal_exponents_hyperscaling_v3.tex)
+[Read the `v4` paper](paper/3d_ising_thermal_exponents_hyperscaling_v4.pdf) · [`v4` LaTeX source](paper/3d_ising_thermal_exponents_hyperscaling_v4.tex)
 
 ## Abstract
 
@@ -13,13 +13,13 @@ As a magnet cools to its critical temperature, its correlation length and respon
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/v3/lean (checked with `lake comparator` using `nanoda` 0.4.32). 18 of 30 checked statements are proved unconditionally (the inequality γ>1, the hyperscaling identity and the crossover value of Theorem 1.1 as statements about exponents, four steps of Section 9, the finite-graph Lee–Yang theorem with the pressure formula, Taylor coefficients, moment inequalities and triangular inversion of Section 10.2, and two steps of Section 10.3), and 12 (the laws for ξ, ξ_2, χ, the even derivatives, the magnetization and the pressure in Theorem 1.1, and steps of Sections 1.2, 7, 9 and 10.2) are proved from explicit hypotheses, namely the estimates for the Ising model that this paper proves by hand or cites, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The infinite-volume Ising model, random currents, the estimates of Sections 2–8 and 10.1, the bounds 1<p<E<2.71 and the energy exponent 2E are not formalized in Lean, so Theorem 1.1 is not formalized as stated.
+Lean 4 source: https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/v3/lean (checked with `lake comparator` using `nanoda` 0.4.32). 18 of 30 checked statements are proved as general statements, for all real p=2Δ and E with 1<p<E<3 where these occur (the inequality γ>1, the hyperscaling identity and the crossover value of Theorem 1.1 as statements about exponents, four steps of Section 9, the finite-graph Lee–Yang theorem with the pressure formula, Taylor coefficients, moment inequalities and triangular inversion of Section 10.2, and two steps of Section 10.3), and 12 (the laws for ξ, ξ₂, χ, the even derivatives, the magnetization and the pressure in Theorem 1.1, and steps of Sections 1.2, 7, 9 and 10.2) are proved from explicit hypotheses, namely the estimates for the Ising model that this paper proves by hand or cites, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The infinite-volume Ising model, random currents, the estimates of Sections 2–8 and 10.1, the lattice bounds used in Sections 9, 10.2 and 10.3, the bounds 1<p<E<2.71 and the energy exponent 2E are not formalized in Lean, so Theorem 1.1 is not formalized as stated.
 
 ## Contents
 
-- `paper/3d_ising_thermal_exponents_hyperscaling_v3.pdf` — the paper, version `v3` (49 pages; MD5 `214e520b7e5ee0fef157459ba0820da7`)
-- `paper/3d_ising_thermal_exponents_hyperscaling_v3.tex` — LaTeX source, one file (MD5 `7a62c5bd53f394191dd3639255160ec9`)
-- `lean/` — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization, unchanged from `v2`; see [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv). The column `paper_lines` of `CLAIM_MAP.tsv` counts lines of the [`v2` LaTeX source](https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/blob/v2/paper/3d_ising_thermal_exponents_hyperscaling.tex). The theorem, equation and section numbers there are the same in `v3`.
+- `paper/3d_ising_thermal_exponents_hyperscaling_v4.pdf` — the paper, version `v4` (49 pages; MD5 `4c5f612ca19be65bd50341db40881c6f`)
+- `paper/3d_ising_thermal_exponents_hyperscaling_v4.tex` — LaTeX source, one file (MD5 `f69cbfac89dd2936fe75d0f41a5607f0`)
+- `lean/` — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization, unchanged from `v2`; see [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv). The column `paper_lines` of `CLAIM_MAP.tsv` counts lines of the [`v2` LaTeX source](https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/blob/v2/paper/3d_ising_thermal_exponents_hyperscaling.tex). The theorem, equation and section numbers there are the same in `v4`.
 - `comparator/` — `lake comparator` challenge, unchanged from `v2`; see [`comparator/README.md`](comparator/README.md)
 - `CITATION.cff` — citation metadata
 - `SHA256SUMS` — checksums of the files in this repository (without `timestamps/`)
