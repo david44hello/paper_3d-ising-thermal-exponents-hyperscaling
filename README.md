@@ -1,29 +1,28 @@
 # Thermal Critical Exponents and Hyperscaling Proved for 3D Ising Magnets
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v2` (December 17, 2026)  
-**Zenodo Concept DOI:** [10.5281/zenodo.25316854](https://doi.org/10.5281/zenodo.25316854)  
-**Hexagon:** [hexagon:2612.03280](https://hexagonmath.org/2612.03280)
+**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+**Version:** `v3` (December 22, 2026, 10:10 UTC). The theorems and their numbers are unchanged since v1, and the Lean 4 files are unchanged from v2. Exposition, figures, tables and discussion added, long proofs moved to appendices. First version December 17, 2026, 06:06 UTC.
+**Preprint:** [Zenodo (`v3`)](https://doi.org/10.5281/zenodo.25520662) · [latest version (Zenodo)](https://doi.org/10.5281/zenodo.25316854) · [Hexagon 2612.03280](https://hexagonmath.org/2612.03280) · [MathPreprints XKKUA.DRHMO](https://mathpreprints.org/XKKUA.DRHMO)
+**GitHub release tag:** [`v3`](https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/v3) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/main/timestamps)
 
-This repository contains the frozen manuscript (`v2`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Thermal Critical Exponents and Hyperscaling Proved for 3D Ising Magnets*.
+[Read the `v3` paper](paper/3d_ising_thermal_exponents_hyperscaling_v3.pdf) · [`v3` LaTeX source](paper/3d_ising_thermal_exponents_hyperscaling_v3.tex)
 
-## Summary
+## Abstract
 
-We prove the existence of the correlation-length and susceptibility exponents of the nearest-neighbor Ising ferromagnet on the cubic lattice as the temperature decreases to criticality from above. If `Δ` and `E` are the spin dimension and the first positive even dimension in the critical conformal theory, then the exponential and second-moment lengths have exponent `1 / (3 - E)`, and the susceptibility has exponent `(3 - 2Δ) / (3 - E)`, strictly greater than one. We identify the critical nearest-neighbor energy correlation exponent as `2E`. We establish hyperscaling for every even magnetic derivative of the pressure and determine the magnetization and excess pressure exponents along every power-law approach in temperature and positive magnetic field from the disordered side. Starting from the zero-field critical scaling limit, the proof derives the temperature dependence directly from lattice correlations, without assuming a unique relevant even scalar, numerical conformal bootstrap data, or a near-critical scaling ansatz.
+As a magnet cools to its critical temperature, its correlation length and response to a weak magnetic field diverge. For the nearest-neighbor Ising ferromagnet on the cubic lattice, we prove that both follow power laws on a logarithmic scale, and we find the exponents. Let Δ be the dimension of the spin in the critical theory, and E the lowest positive dimension that is even under a spin flip. Then the correlation length has exponent 1/(3-E) and the susceptibility has exponent (3-2Δ)/(3-E), strictly greater than the mean-field value one. At criticality the energy correlations decay with exponent 2E. We prove hyperscaling for every even magnetic derivative of the pressure at zero field, and we find the exponents of the magnetization and of the field-dependent part of the pressure along every power-law path above the critical temperature. We build on the construction of the critical scaling limit (preprint, Hexagon 2612.02399) and assume neither a scaling ansatz nor numerical input.
 
-## Repository Contents
+## Lean 4 Verification
 
-| Path | Description |
-| --- | --- |
-| `paper/3d_ising_thermal_exponents_hyperscaling_v2.pdf` | Frozen `v2` manuscript PDF (38 pages) |
-| `paper/3d_ising_thermal_exponents_hyperscaling.tex` | Public LaTeX source for `v2` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`IsingThermal`, `30` mapped declarations across `16` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+Lean 4 source: https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/tree/v3/lean (checked with `lake comparator` using `nanoda` 0.4.32). 18 of 30 checked statements are proved unconditionally (the inequality γ>1, the hyperscaling identity and the crossover value of Theorem 1.1 as statements about exponents, four steps of Section 9, the finite-graph Lee–Yang theorem with the pressure formula, Taylor coefficients, moment inequalities and triangular inversion of Section 10.2, and two steps of Section 10.3), and 12 (the laws for ξ, ξ_2, χ, the even derivatives, the magnetization and the pressure in Theorem 1.1, and steps of Sections 1.2, 7, 9 and 10.2) are proved from explicit hypotheses, namely the estimates for the Ising model that this paper proves by hand or cites, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The infinite-volume Ising model, random currents, the estimates of Sections 2–8 and 10.1, the bounds 1<p<E<2.71 and the energy exponent 2E are not formalized in Lean, so Theorem 1.1 is not formalized as stated.
 
-## Lean 4 Verification Scope
+## Contents
 
-- **Scope (`30` mapped declarations: `18` proved directly and `12` proved given explicit model-estimate hypotheses, `0` custom axioms; infinite-volume Ising model and random-current estimates remain in paper):** We verify in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`), checked with `lake comparator` using `nanoda 0.4.32`, the finite-graph calculations and deductive steps of the paper: the exponent relations in Theorem 1.1 (`γ > 1`, the hyperscaling identity, and the crossover); the finite-volume Lee–Yang circle theorem, pressure representation over roots, and even-order Taylor coefficients in Section 10.2; and the derivations of the thermal laws (`ξ`, `ξ₂`, `χ`), even magnetic response laws (1.1), and power-law field-path magnetization and pressure laws (1.2) from explicit hypotheses on the correlations, pressure derivatives, and magnetic response. The infinite-volume Ising model, random-current switching, the critical bond exponent `2E`, and the estimates derived from them remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+- `paper/3d_ising_thermal_exponents_hyperscaling_v3.pdf` — the paper, version `v3` (49 pages; MD5 `214e520b7e5ee0fef157459ba0820da7`)
+- `paper/3d_ising_thermal_exponents_hyperscaling_v3.tex` — LaTeX source, one file (MD5 `7a62c5bd53f394191dd3639255160ec9`)
+- `lean/` — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization, unchanged from `v2`; see [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv). The column `paper_lines` of `CLAIM_MAP.tsv` counts lines of the [`v2` LaTeX source](https://github.com/david44hello/paper_3d-ising-thermal-exponents-hyperscaling/blob/v2/paper/3d_ising_thermal_exponents_hyperscaling.tex). The theorem, equation and section numbers there are the same in `v3`.
+- `comparator/` — `lake comparator` challenge, unchanged from `v2`; see [`comparator/README.md`](comparator/README.md)
+- `CITATION.cff` — citation metadata
+- `SHA256SUMS` — checksums of the files in this repository (without `timestamps/`)
 
 ## How to Verify
 
@@ -34,9 +33,7 @@ sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
 (cd lean && bash scripts/check.sh)
 ```
 
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
-
 ## License
 
-- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–present. All rights reserved.
+- Lean 4 formalization, comparator configuration and repository documentation: Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
